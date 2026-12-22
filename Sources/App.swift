@@ -18,7 +18,13 @@ struct ProfilsApp: App {
                         .buttonStyle(.borderedProminent)
                 }
             }
-            .onAppear { unlock() }
+            .onAppear {
+                #if targetEnvironment(simulator)
+                unlocked = true   // Captures automatiques : pas de Face ID dans le simulateur.
+                #else
+                unlock()
+                #endif
+            }
             .onChange(of: phase) { _, new in
                 if new == .background { unlocked = false }
             }
